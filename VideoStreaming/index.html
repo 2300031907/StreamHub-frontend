@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Sen:wght@400;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+    <title>Video Streaming</title>
+</head>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const homeLink = document.getElementById("home-link");
+    const moviesLink = document.getElementById("movies-link");
+    const homeSection = document.getElementById("home-section");
+    const moviesSection = document.getElementById("movies-section");
+
+    // Show Movies, hide Home
+    moviesLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      homeSection.style.display = "none";
+      moviesSection.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Show Home, hide Movies
+    homeLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      moviesSection.style.display = "none";
+      homeSection.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+</script>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-container">
+            <div class="logo-container">
+                <h1 class="logo">StreamingHub</h1>
+            </div>
+            <div class="menu-container">
+                <ul class="menu-list">
+                    <li class="menu-list-item"><a href="#" id="home-link">Home</a></li>
+                    <li class="menu-list-item"><a href="#" id="movies-link">Movies</a></li>
+                    <li class="menu-list-item">Series</li>
+                    <li class="menu-list-item">Popular</li>
+                    <li class="menu-list-item">Trends</li>
+                </ul>
+            </div>
+            <div class="search-bar">
+  <input type="text" id="search-input" placeholder="Search movies, shows...">
+  <button id="search-btn">Search</button>
+  <button id="clear-btn">Clear</button>
+</div>
+            <div class="profile-container">
+    <img class="profile-picture" src="images/profile.jpg" alt="">
+    <div class="profile-text-container">
+        <span class="profile-text">Profile</span>
+        <i class="fas fa-caret-down"></i>
+        <!-- Dropdown menu with only profile options -->
+        <div class="auth-links">
+            <a href="#">My Account</a>
+            <a href="#">Watchlist</a>
+            <a href="#">Settings</a>
+            <a href="#">Logout</a>
+        </div>
+    </div>
+    <div class="toggle">
+        <i class="fas fa-moon toggle-icon"></i>
+        <i class="fas fa-sun toggle-icon"></i>
+        <div class="toggle-ball"></div>
+    </div>
+</div>
+
+        </div>
+    </div>
+    <div class="sidebar">
+        <i class="left-menu-icon fas fa-search"></i>
+        <i class="left-menu-icon fas fa-home"></i>
+        <i class="left-menu-icon fas fa-users"></i>
+        <i class="left-menu-icon fas fa-bookmark"></i>
+        <i class="left-menu-icon fas fa-tv"></i>
+        <i class="left-menu-icon fas fa-hourglass-start"></i>
+        <i class="left-menu-icon fas fa-shopping-cart"></i>
+    </div>
+    <!-- Movies section (hidden at first) -->
+<div id="movies-section" class="movie-list-container" style="display:none;">
+  <h1 class="movie-list-title">Movies</h1>
+  <div class="movie-list-wrapper">
+    <div class="movie-list">
+      <div class="movie-list-item">
+        <img class="movie-list-item-img" src="images/1.jpeg" alt="Her movie poster" />
+        <span class="movie-list-item-title">Her</span>
+        <p class="movie-list-item-desc">A lonely writer develops an unexpected relationship with an operating system designed to meet his every need.</p>
+        <button class="movie-list-item-button">Watch</button>
+      </div>
+      <div class="movie-list-item">
+        <img class="movie-list-item-img" src="images/2.jpeg" alt="Star Wars movie poster" />
+        <span class="movie-list-item-title">Star Wars</span>
+        <p class="movie-list-item-desc">An epic space opera exploring the battle between the Jedi and the Sith in a galaxy far, far away.</p>
+        <button class="movie-list-item-button">Watch</button>
+      </div>
+      <div class="movie-list-item">
+        <img class="movie-list-item-img" src="images/3.jpg" alt="Storm movie poster" />
+        <span class="movie-list-item-title">Storm</span>
+        <p class="movie-list-item-desc">A thrilling disaster drama where a coastal city faces the wrath of a superstorm.</p>
+        <button class="movie-list-item-button">Watch</button>
+      </div>
+      <div class="movie-list-item">
+        <img class="movie-list-item-img" src="images/4.jpg" alt="1917 movie poster" />
+        <span class="movie-list-item-title">1917</span>
+        <p class="movie-list-item-desc">Two young British soldiers race against time to deliver a message that could save hundreds of lives during World War I.</p>
+        <button class="movie-list-item-button">Watch</button>
+      </div>
+      <div class="movie-list-item">
+        <img class="movie-list-item-img" src="images/5.jpg" alt="Avengers movie poster" />
+        <span class="movie-list-item-title">Avengers</span>
+        <p class="movie-list-item-desc">Earth’s mightiest heroes must unite to stop Loki and his alien army from enslaving humanity.</p>
+        <button class="movie-list-item-button">Watch</button>
+      </div>
+      <div class="movie-list-item">
+        <img class="movie-list-item-img" src="images/6.jpg" alt="Inception movie poster" />
+        <span class="movie-list-item-title">Inception</span>
+        <p class="movie-list-item-desc">A skilled thief who steals secrets through dream-sharing technology is given a chance at redemption with one final job.</p>
+        <button class="movie-list-item-button">Watch</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const moviesLink = document.getElementById("movies-link"); // navbar link
+    const moviesSection = document.getElementById("movies-section"); // hidden section
+
+    if (moviesLink && moviesSection) {
+      moviesLink.addEventListener("click", function (e) {
+        e.preventDefault(); // stop page reload/jump
+
+        // Hide all other sections (optional, only if you want Movies alone visible)
+        document.querySelectorAll(".content-section, .movie-list-container").forEach(sec => {
+          if (sec !== moviesSection) {
+            sec.style.display = "none";
+          }
+        });
+
+        // Show Movies section
+        moviesSection.style.display = "block";
+
+        // Smooth scroll to it
+        window.scrollTo({ top: moviesSection.offsetTop, behavior: "smooth" });
+      });
+    }
+  });
+</script>
+
+
+    <div class="container">
+        <div class="content-container">
+            <div class="featured-content"style="background: linear-gradient(to bottom, rgba(0,0,0,0), #151515), url('img/f-1.jpg');">
+            <img class="featured-title" src="images/f-t-1.png" alt="">
+            <p class="featured-desc">This movie is exciting and full of action. You’ll enjoy the story and the amazing visuals. 
+                A must-watch for movie lovers!</p>
+            <p class="featured-rating" style="color: gold; font-size: 20px; margin: 5px 0;">
+              Review : ★★★★☆
+            </p>
+            <button class="featured-button">WATCH</button>
+        </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">NEW RELEASES</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/3.jpg" alt="Storm movie poster">
+                            <span class="movie-list-item-title">Storm</span>
+                            <p class="movie-list-item-desc">
+                               A massive storm hits a coastal city, and a group of people struggle to survive the chaos. Intense and thrilling disaster drama.
+                            </p>
+                            <p class="movie-list-item-rating">Rating: ★★★⯪☆</p>
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/2.jpeg" alt="Star Wars movie poster">
+                            <span class="movie-list-item-title">Star Wars</span>
+                            <p class="movie-list-item-desc">
+                                An epic space opera exploring the battle between the Jedi and the Sith in a galaxy far, far away. Adventure, action, and iconic characters.
+                            </p>
+                            <p class="movie-list-item-rating">Rating: ★★★★⯪</p>
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/4.jpg" alt="1917 movie poster">
+                            <span class="movie-list-item-title">1917</span>
+                            <p class="movie-list-item-desc">
+                               Two young British soldiers race against time to deliver a message that could save hundreds of lives during World War I. A gripping and visually stunning war drama.
+                            </p>
+                            <p class="movie-list-item-rating">Rating: ★★★★☆</p>
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/5.jpg" alt="Avengers movie poster">
+                            <span class="movie-list-item-title">Avengers</span>
+                            <p class="movie-list-item-desc">
+                               Earth’s mightiest heroes must unite to stop Loki and his alien army from enslaving humanity. Action-packed and thrilling superhero adventure.
+                            </p>
+                            <p class="movie-list-item-rating">Rating: ★★★★☆</p>
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/6.jpg" alt="Her movie poster">
+                            <span class="movie-list-item-title">Her</span>
+                            <p class="movie-list-item-desc">
+                                A lonely writer develops an unexpected relationship with an operating system designed to meet his every need. Thought-provoking and emotional.
+                            </p>
+                            <p class="movie-list-item-rating">Rating: ★★★★☆</p>
+                            
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">ENGLISH WEB SERIES</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+    <img class="movie-list-item-img" src="images/8.jpg" alt="">
+    <span class="movie-list-item-title">Oblivion</span>
+    <p class="movie-list-item-desc">
+        In a near-future world, a lonely writer develops an unexpected connection with an advanced operating system. 
+        A beautiful exploration of love, technology, and human emotion that stays with you long after the credits roll.
+    </p>
+    <span class="movie-list-item-rating" style="color: gold;">★★★★☆</span>
+    <!-- Free Movie -->
+<button class="movie-list-item-button">Watch</button>
+
+</div>
+                        <div class="movie-list-item">
+    <img class="movie-list-item-img" src="images/9.jpg" alt="">
+    <span class="movie-list-item-title">The Hobbit</span>
+    <p class="movie-list-item-desc">
+        Bilbo Baggins, a humble hobbit, embarks on an epic adventure with a group of dwarves to reclaim their homeland from the dragon Smaug. 
+        A thrilling journey filled with courage, friendship, and unforgettable landscapes.
+    </p>
+    <span class="movie-list-item-rating" style="color: gold;">★★★★☆</span>
+    <button class="movie-list-item-button">Watch</button>
+</div>
+<div class="movie-list-item">
+    <img class="movie-list-item-img" src="images/10.jpg" alt="">
+    <span class="movie-list-item-title">Due Date</span>
+    <p class="movie-list-item-desc">
+        A mismatched pair of travelers embarks on a cross-country road trip filled with hilarious mishaps and unexpected friendship. 
+        Comedy, chaos, and heartwarming moments await in this unforgettable journey.
+    </p>
+    <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p>
+    <button class="movie-list-item-button">Watch</button>
+</div>
+<div class="movie-list-item">
+    <img class="movie-list-item-img" src="images/11.jpg" alt="">
+    <span class="movie-list-item-title">Kick-Ass 2</span>
+    <p class="movie-list-item-desc">
+        The vigilante Kick-Ass returns with a new team of heroes to fight crime, facing bigger villains and chaotic battles. 
+        Action-packed with humor and comic-book excitement.
+    </p>
+    <span class="movie-list-item-rating" style="color: gold;">★★★☆☆</span>
+    <button class="movie-list-item-button">Watch</button>
+</div>
+                        <div class="movie-list-item">
+    <img class="movie-list-item-img" src="images/12.jpg" alt="">
+    <span class="movie-list-item-title">The Emoji Movie</span>
+    <p class="movie-list-item-desc">
+        Inside the smartphone world, a multi-expressional emoji embarks on a journey to become a normal emoji, 
+        facing fun adventures and digital chaos along the way.
+    </p>
+    <span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★⯨☆☆</span>
+    <button class="movie-list-item-button">Watch</button>
+</div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="featured-content"
+                style="background: linear-gradient(to bottom, rgba(0,0,0,0), #151515), url('images/f-2.jpg');">
+                <img class="featured-title" src="images/f-t-2.png" alt="">
+                <p class="featured-desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iusto illo dolor
+                    deserunt nam assumenda ipsa eligendi dolore, ipsum id fugiat quo enim impedit, laboriosam omnis
+                    minima voluptatibus incidunt. Accusamus, provident.</p>
+                <button class="featured-button">WATCH</button>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">NEW RELEASES TELUGU FILMS</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/hit3.jpg" alt="">
+                            <span class="movie-list-item-title">Hit3</span>
+                            <p class="movie-list-item-desc">
+        A tough cop investigates brutal murders while hiding his own dark secret, 
+        leading to an intense battle of crime, guilt, and survival.
+    </p><p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                            
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/Court.jpg" alt="">
+                            <span class="movie-list-item-title">Court</span>
+                            <p class="movie-list-item-desc">A courtroom drama about a young boy wrongly accused of a crime and the struggles of his lawyer to defend him in a biased legal system.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                           
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/Paradha.jpg" alt="">
+                            <span class="movie-list-item-title">Paradha</span>
+                            <p class="movie-list-item-desc">Paradha is a drama about a young woman who challenges old traditions and societal rules to discover her freedom and inner strength.
+                            </p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p>
+                            
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/Kingdom.jpg" alt="">
+                            <span class="movie-list-item-title">Her</span>
+                            <p class="movie-list-item-desc">Kingdom is a action thriller about a police officer who goes undercover on a dangerous mission.</p>
+                            <span class="movie-list-item-rating" style="color: gold;">★★★★☆</span>
+                            
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/littlehearts.jpg" alt="">
+                            <span class="movie-list-item-title">Little Hearts</span>
+                            <p class="movie-list-item-desc">A light-hearted comedy about Akhil’s journey to win Khatyayani’s heart.</p>
+    <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p>
+                           
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">WEB SERIES TELUGU</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/telgumedium.jpg" alt="">
+                            <span class="movie-list-item-title">Telugu Medium</span>
+                            <p class="movie-list-item-desc">It is a fresh and light web series with natural acting and relatable moments. Some parts feel a little slow, but overall it’s enjoyable to watch.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/softwaredeveloper.jpg" alt="">
+                            <span class="movie-list-item-title">Software Developer</span>
+                            <p class="movie-list-item-desc">Software Developer is about a young man's love and the sacrifices he makes. Full of emotions and heartfelt moments, it is easy to watch and enjoy.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/lovebirds.jpg" alt="">
+                            <span class="movie-list-item-title">Love Birds</span>
+                            <p class="movie-list-item-desc">Lovebirds follows the journey of a young couple, exploring their love, challenges, and emotional moments. In the end, the girl leaves the boy and marries someone else, making the story emotional and bittersweet.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p><button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/backbenchers.jpeg" alt="">
+                            <span class="movie-list-item-title">Back Benchers</span>
+                            <p class="movie-list-item-desc">Back Benchers is about a group of friends and their fun moments in school and college. It also shows Teja’s love for Varsha, making it a mix of friendship, romance, and fun.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/dearkavya.jpg" alt="">
+                            <span class="movie-list-item-title">Dear Kavya</span>
+                            <p class="movie-list-item-desc">Dear Kavya is about a young couple and how they handle love and priorities in their life. Full of emotions and heartfelt moments, it shows their journey together.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/1.jpg" alt="">
+                            <span class="movie-list-item-title">Her</span>
+                            <p class="movie-list-item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. At
+                                hic fugit similique accusantium.</p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/1.jpg" alt="">
+                            <span class="movie-list-item-title">Her</span>
+                            <p class="movie-list-item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. At
+                                hic fugit similique accusantium.</p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">CHINESE SERIES WITH ENGLISH SUBTITLES</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/hiddenlove.jpg" alt="">
+                            <span class="movie-list-item-title">Hidden Love</span>
+                            <p class="movie-list-item-desc">Sang Zhi is the female protagonist. She first develops a crush on Duan Jiaxu, who is her older brother Sang Yan’s friend.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                            
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/goahead.jpg" alt="">
+                            <span class="movie-list-item-title">Go Ahead</span>
+                            <p class="movie-list-item-desc">Three children, all from broken or difficult family backgrounds, end up living together (though they are not related by blood).</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p>
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/fallingintoyoursmile.jpg" alt="">
+                            <span class="movie-list-item-title">Falling into your Smile</span>
+                            <p class="movie-list-item-desc">Tong Yao joins the esports team ZGDX, overcomes challenges, and falls in love with captain Lu Sicheng while achieving victory.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p><button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/putyourheadonmyshoulder.jpg" alt="">
+                            <span class="movie-list-item-title">Put your Head on My Shoulder</span>
+                            <p class="movie-list-item-desc">Gu Wei and Sheng Xiao navigate high school life, friendship, and romance, growing closer as Gu Wei rests her head on Sheng Xiao’s shoulder.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+
+                            
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/mygfisanalien.jpg" alt="">
+                            <span class="movie-list-item-title">My GirlFriend is an Alien</span>
+                            <p class="movie-list-item-desc">My Girlfriend Is an Alien is a romantic comedy about a human falling in love with an alien girl and navigating their humorous and heartwarming differences.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                            
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/alovesobeautiful.jpg" alt="">
+                            <span class="movie-list-item-title">A Love so beautiful</span>
+                            <p class="movie-list-item-desc">A Love So Beautiful is a coming-of-age romance that follows Chen Xiaoxi and 
+                                Jiang Chen as they grow up together, experiencing the ups and downs of first love.</p>
+                            
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/dontdisturbmystudy.jpg" alt="">
+                            <span class="movie-list-item-title">Dont Disturb My Study</span>
+                            <p class="movie-list-item-desc">“Don’t Disturb My Study” is a romance about Xu Yi and Luo Yi, where love 
+                                and misunderstandings unfold while they focus on their studies and personal growth.</p>
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">HORROR MOVIES</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/papa.jpg" alt="">
+                            <span class="movie-list-item-title">Papa</span>
+                            <p class="movie-list-item-desc">When college sweethearts Mani and Sindhu face an unplanned pregnancy, misunderstandings tear them apart.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/rakshasi.jpg" alt="">
+                            <span class="movie-list-item-title">Rakshasi</span>
+                            <p class="movie-list-item-desc">A young family moves into a remote house, only to discover it hides a terrifying past. When a vengeful spirit awakens, 
+                                survival means unraveling dark secrets before the Rakshasi claims them all.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/kawach.jpg" alt="">
+                            <span class="movie-list-item-title">Kawach</span>
+                            <p class="movie-list-item-desc">Paridhi and Rajbir’s love story is peaceful until Manjulika, consumed by obsession, returns from the dead. 
+                                Possessing Paridhi’s body, she fights to reclaim Rajbir.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p><button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/karma.jpg" alt="">
+                            <span class="movie-list-item-title">Karma</span>
+                            <p class="movie-list-item-desc">In this gripping Korean thriller, six individuals become entangled in a web of deceit, vengeance, and moral reckoning</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/theconjugirng2.jpg" alt="">
+                            <span class="movie-list-item-title">The Conjuring 2</span>
+                            <p class="movie-list-item-desc">When the Perron family moves into a secluded farmhouse, they soon experience terrifying paranormal activity.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/infernal.jpg" alt="">
+                            <span class="movie-list-item-title">Infernal</span>
+                            <p class="movie-list-item-desc">Sophia and Nathan are overjoyed when they welcome their first child. 
+                                But their happiness turns to terror as their young daughter begins exhibiting disturbing behavior</p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">ANIME</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/demonslayer.jpg" alt="">
+                            <span class="movie-list-item-title">Demon Slayer</span>
+                            <p class="movie-list-item-desc">A young boy fights demons to save his sister and avenge his family.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                            
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/naruto.jpg" alt="">
+                            <span class="movie-list-item-title">Naruto</span>
+                            <p class="movie-list-item-desc">A determined ninja strives to become the strongest leader of his village.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p>
+                            
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/atackontitan.jpg" alt="">
+                            <span class="movie-list-item-title">Attack on Titan</span>
+                            <p class="movie-list-item-desc">Humanity battles giant humanoid Titans to survive in a walled world.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p>
+                            
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/jujuto.jpg" alt="">
+                            <span class="movie-list-item-title">Jujutsu Kaisen</span>
+                            <p class="movie-list-item-desc">A student joins a secret school to fight curses using powerful sorcery.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/drstone.jpg" alt="">
+                            <span class="movie-list-item-title">Dr. Stone</span>
+                            <p class="movie-list-item-desc">A genius revives civilization using science after humanity turns to stone.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                          
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/fruitbasket.jpg" alt="">
+                            <span class="movie-list-item-title">Fruits Basket</span>
+                            <p class="movie-list-item-desc"> A girl discovers a family cursed to transform into animals of the zodiac.</p>
+                                
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/diaries.jpg\" alt="">
+                            <span class="movie-list-item-title">The Apothecary Diaries</span>
+                            <p class="movie-list-item-desc">A clever girl uncovers palace secrets while solving mysteries in ancient China.</p>
+                                
+<!-- Premium Movie -->
+<button class="movie-list-item-button" data-subscription="true">Watch</button>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">KDRAMAS</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/destinedwithu.jpg" alt="">
+                            <span class="movie-list-item-title">Destined With You</span>
+                            <p class="movie-list-item-desc">A couple discovers fate has mysteriously linked their lives.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/strongwoman.jpg" alt="">
+                            <span class="movie-list-item-title">Strong Woman Do Bong Soon</span>
+                            <p class="movie-list-item-desc">A woman with super strength becomes a bodyguard.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/lawschool.jpg" alt="">
+                            <span class="movie-list-item-title">Law School</span>
+                            <p class="movie-list-item-desc">Students and professors face intense legal battles and mysteries.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★⯨☆</span></p><button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/whatswrong.jpg" alt="">
+                            <span class="movie-list-item-title">What’s Wrong With Secretary Kim</span>
+                            <p class="movie-list-item-desc">A perfectionist boss tries to keep his skilled secretary from leaving.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/drromantic.jpg" alt="">
+                            <span class="movie-list-item-title">Dr. Romantic</span>
+                            <p class="movie-list-item-desc">A genius doctor mentors young physicians in a rural hospital.</p>
+                            <p><span class="movie-list-item-rating" style="color: gold; font-size: 18px;">★★★★★</span></p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/justice.jpg" alt="">
+                            <span class="movie-list-item-title">Juvenile Justice </span>
+                            <p class="movie-list-item-desc"> A strict judge handles tough cases involving juvenile offenders.</p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="images/stranger.jpg" alt="">
+                            <span class="movie-list-item-title">Stranger</span>
+                            <p class="movie-list-item-desc">A prosecutor and detective unravel corruption and hidden crimes together.</p>
+                            <button class="movie-list-item-button">Watch</button>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+    
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // For every Watch button (movies + series)
+  const watchButtons = document.querySelectorAll(".movie-list-item-button, .featured-button");
+
+  watchButtons.forEach(button => {
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      // Check if this button has subscription flag
+      const requiresSub = button.getAttribute("data-subscription") === "true";
+
+      if (requiresSub) {
+        // Redirect to subscription page
+        window.location.href = "subscription.html";
+      } else {
+        // Play directly
+        alert("🎬 Playing free content...");
+        // TODO: put your player logic here
+      }
+    });
+  });
+});
+</script>
+
+
+<!-- Chat Modal -->
+<div id="chatModal" style="display:none; position:fixed; bottom:80px; right:20px; width:400px; height:500px; border:1px solid #333; background:#121212; z-index:1000; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.5); overflow:hidden;">
+  <iframe id="chatFrame" src="aichatbox.html" style="width:100%; height:100%; border:none;"></iframe>
+  <button onclick="document.getElementById('chatModal').style.display='none'" 
+          style="position:absolute; top:10px; right:10px; background:#ff5722; color:#fff; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer;">×</button>
+</div>
+
+<!-- Floating Chat Button -->
+<button onclick="document.getElementById('chatModal').style.display='block'" 
+        style="position:fixed; bottom:20px; right:20px; background:#4a90e2; color:#fff; padding:15px 20px; border-radius:50px; border:none; cursor:pointer; font-weight:bold; box-shadow:0 4px 10px rgba(0,0,0,0.3);">
+  Chat
+</button>
+
+
+<div id="chatModal" style="display:none; position:fixed; bottom:80px; right:20px; width:400px; height:500px; border:1px solid #333; background:#121212; z-index:1000; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.5); overflow:hidden; flex-direction:column;">
+  <div style="background:#2a2a2a; padding:10px; text-align:center; color:white; font-weight:bold; border-bottom:1px solid #333; position:relative;">
+    🎬 Chat
+    <button onclick="document.getElementById('chatModal').style.display='none'" 
+            style="position:absolute; top:5px; right:5px; background:#ff5722; color:#fff; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer;">×</button>
+  </div>
+  <iframe src="aichatbox.html" style="flex:1; width:100%; border:none;"></iframe>
+</div>
+
+
+<script>
+  const chatBtn = document.getElementById('chatBtn');
+  const chatModal = document.getElementById('chatModal');
+
+  chatBtn.addEventListener('click', () => {
+    chatModal.style.display = chatModal.style.display === 'flex' ? 'none' : 'flex';
+  });
+</script>
+
+
+
+
+
+
+
+</body>
+
+</html>
